@@ -1,0 +1,95 @@
+table Mesures
+
+	measure 'Unités demandées' = CALCULATE(SUM(Stock[demande]), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+		formatString: #,##0
+
+	measure 'Unités servies' = CALCULATE(SUM(Stock[servi]), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+		formatString: #,##0
+
+	measure 'Taux de service' = DIVIDE([Unités servies], [Unités demandées])
+		formatString: 0.0%
+
+	measure 'Taux de rupture' =
+			VAR ruptures = CALCULATE(COUNTROWS(FILTER(Stock, Stock[perdu] > 0)), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+			VAR jours = CALCULATE(COUNTROWS(FILTER(Stock, Stock[demande] > 0)), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+			RETURN DIVIDE(ruptures, jours)
+		formatString: 0.0%
+
+	measure 'CA perdu' = CALCULATE(SUM(Stock[ca_perdu]), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+		formatString: #,##0
+
+	measure 'Valeur moyenne du stock' =
+			// Semi-additif : moyenne des jours, jamais leur somme
+			DIVIDE(CALCULATE(SUM(Stock[valeur_stock]), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2))), DISTINCTCOUNT(Stock[date_key]))
+		formatString: #,##0
+
+	measure 'Valeur du stock en fin de période' =
+			VAR fin = MAX(Stock[date_key])
+			RETURN CALCULATE(CALCULATE(SUM(Stock[valeur_stock]), Stock[date_key] = fin), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+		formatString: #,##0
+
+	measure 'CA perdu référence' = CALCULATE(SUM(Stock[ca_perdu]), ALL(Scenario), Scenario[scenario_key] = 1)
+		formatString: #,##0
+
+	measure 'CA perdu proposée' = CALCULATE(SUM(Stock[ca_perdu]), ALL(Scenario), Scenario[scenario_key] = 2)
+		formatString: #,##0
+
+	measure 'Variation du CA perdu' = DIVIDE([CA perdu proposée] - [CA perdu référence], [CA perdu référence])
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Stock moyen référence' = CALCULATE([Valeur moyenne du stock], ALL(Scenario), Scenario[scenario_key] = 1)
+		formatString: #,##0
+
+	measure 'Stock moyen proposée' = CALCULATE([Valeur moyenne du stock], ALL(Scenario), Scenario[scenario_key] = 2)
+		formatString: #,##0
+
+	measure 'Variation du stock moyen' = DIVIDE([Stock moyen proposée] - [Stock moyen référence], [Stock moyen référence])
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Lignes de commande' = CALCULATE(COUNTROWS(Commande), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+		formatString: #,##0
+
+	measure 'Ponctualité fournisseur' = CALCULATE(DIVIDE(SUM(Commande[est_a_temps]), COUNTROWS(Commande)), KEEPFILTERS(Scenario[scenario_key] = SELECTEDVALUE(Scenario[scenario_key], 2)))
+		formatString: 0.0%
+
+	measure WAPE = DIVIDE(SUM(Precision[erreur_absolue]), SUM(Precision[realise]))
+		formatString: 0.0%
+
+	measure 'Biais de prévision' = DIVIDE(SUM(Precision[prevision]) - SUM(Precision[realise]), SUM(Precision[realise]))
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Quantité à commander' =
+			VAR derniere = MAX(Recommandation[date_commande_key])
+			RETURN CALCULATE(SUM(Recommandation[quantite_recommandee]), Recommandation[date_commande_key] = derniere)
+		formatString: #,##0
+
+	measure 'Stock disponible' =
+			VAR derniere = MAX(Recommandation[date_commande_key])
+			RETURN CALCULATE(SUM(Recommandation[stock_disponible]), Recommandation[date_commande_key] = derniere)
+		formatString: #,##0
+
+	measure 'Déjà en commande' =
+			VAR derniere = MAX(Recommandation[date_commande_key])
+			RETURN CALCULATE(SUM(Recommandation[en_commande]), Recommandation[date_commande_key] = derniere)
+		formatString: #,##0
+
+	measure 'Demande prévue' =
+			VAR derniere = MAX(Recommandation[date_commande_key])
+			RETURN CALCULATE(SUM(Recommandation[demande_prevue]), Recommandation[date_commande_key] = derniere)
+		formatString: #,##0.0
+
+	measure 'Marge menacée' =
+			VAR derniere = MAX(Recommandation[date_commande_key])
+			RETURN CALCULATE(SUM(Recommandation[marge_menacee]), Recommandation[date_commande_key] = derniere)
+		formatString: #,##0.0
+
+	column Vide
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Vide
+
+	partition Mesures = m
+		mode: import
+		source =
+				#table(type table [Vide = text], {})

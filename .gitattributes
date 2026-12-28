@@ -1,0 +1,4 @@
+# Fins de ligne homogenes entre Windows et GitHub
+* text=auto
+*.docx binary
+*.png binary

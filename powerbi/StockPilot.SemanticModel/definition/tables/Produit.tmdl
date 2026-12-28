@@ -1,0 +1,27 @@
+table Produit
+
+	column produit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: produit_key
+
+	column produit_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: produit_code
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	partition Produit = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="dim_produit"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"produit_key", "produit_code", "departement"})
+				in
+				    Colonnes

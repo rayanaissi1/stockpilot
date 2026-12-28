@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  unitaires:
+    # Windows, car le projet cible SQL Server et son pilote ODBC sur ce systeme.
+    # Les tests dbt demandent SQL Server et les donnees : ils se lancent en local.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install numpy==2.5.5 pandas==2.3.3 pyarrow==27.0.0 lightgbm==4.7.0 pyodbc==5.5.0 pytest==9.2.0
+      - run: python -m pytest -q

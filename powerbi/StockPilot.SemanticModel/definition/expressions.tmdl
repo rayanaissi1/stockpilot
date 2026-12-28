@@ -1,0 +1,4 @@
+expression Serveur = ".\SQLEXPRESS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression Base = "StockPilot" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+

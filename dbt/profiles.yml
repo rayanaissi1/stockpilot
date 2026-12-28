@@ -1,0 +1,14 @@
+# Connexion Windows integree : aucun mot de passe ici.
+stockpilot:
+  target: local
+  outputs:
+    local:
+      type: sqlserver
+      driver: ODBC Driver 18 for SQL Server
+      server: "{{ env_var('STOCKPILOT_SERVEUR', '.\\SQLEXPRESS') }}"
+      database: "{{ env_var('STOCKPILOT_BASE', 'StockPilot') }}"
+      schema: dbo
+      windows_login: true
+      encrypt: true
+      trust_cert: true
+      threads: 2

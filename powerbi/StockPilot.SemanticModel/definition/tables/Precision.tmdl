@@ -1,0 +1,54 @@
+table Precision
+
+	column date_semaine
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: date_semaine
+
+	column magasin_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: magasin_key
+
+	column produit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: produit_key
+
+	column modele_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: modele_key
+
+	column prevision
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: prevision
+
+	column realise
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: realise
+
+	column erreur_absolue
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: erreur_absolue
+
+	partition Precision = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="agg_precision_semaine"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"date_semaine", "magasin_key", "produit_key", "modele_key", "prevision", "realise", "erreur_absolue"})
+				in
+				    Colonnes

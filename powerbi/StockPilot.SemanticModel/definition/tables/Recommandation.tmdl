@@ -1,0 +1,71 @@
+table Recommandation
+
+	column date_commande_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_commande_key
+
+	column magasin_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: magasin_key
+
+	column produit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: produit_key
+
+	column fournisseur_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: fournisseur_key
+
+	column stock_disponible
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: stock_disponible
+
+	column en_commande
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: en_commande
+
+	column demande_prevue
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: demande_prevue
+
+	column stock_securite
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: stock_securite
+
+	column quantite_recommandee
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantite_recommandee
+
+	column marge_menacee
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: marge_menacee
+
+	partition Recommandation = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="fait_recommandation"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"date_commande_key", "magasin_key", "produit_key", "fournisseur_key", "stock_disponible", "en_commande", "demande_prevue", "stock_securite", "quantite_recommandee", "marge_menacee"})
+				in
+				    Colonnes

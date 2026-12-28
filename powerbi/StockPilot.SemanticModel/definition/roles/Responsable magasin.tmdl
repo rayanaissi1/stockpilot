@@ -1,0 +1,6 @@
+role 'Responsable magasin'
+	modelPermission: read
+
+	tablePermission Magasin = Magasin[magasin_code] IN CALCULATETABLE(VALUES(Securite[magasin_code]), Securite[email] = USERPRINCIPALNAME())
+
+	tablePermission Securite = Securite[email] = USERPRINCIPALNAME()

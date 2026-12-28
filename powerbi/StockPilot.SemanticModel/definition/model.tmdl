@@ -1,0 +1,23 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	discourageImplicitMeasures
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Date
+ref table Produit
+ref table Magasin
+ref table Fournisseur
+ref table Scenario
+ref table Modele
+ref table Stock
+ref table Commande
+ref table Recommandation
+ref table Precision
+ref table Courbe
+ref table Securite
+ref table Mesures
+
+ref role 'Responsable magasin'

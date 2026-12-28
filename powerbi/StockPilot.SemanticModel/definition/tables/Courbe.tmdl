@@ -1,0 +1,41 @@
+table Courbe
+
+	column periode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: periode
+
+	column politique
+		dataType: string
+		summarizeBy: none
+		sourceColumn: politique
+
+	column parametre
+		dataType: double
+		summarizeBy: none
+		sourceColumn: parametre
+
+	column taux_service
+		dataType: double
+		summarizeBy: none
+		sourceColumn: taux_service
+
+	column stock_moyen
+		dataType: double
+		summarizeBy: none
+		sourceColumn: stock_moyen
+
+	column ca_perdu
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ca_perdu
+
+	partition Courbe = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="courbe_service_stock"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"periode", "politique", "parametre", "taux_service", "stock_moyen", "ca_perdu"})
+				in
+				    Colonnes

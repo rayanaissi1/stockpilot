@@ -1,0 +1,59 @@
+table Commande
+
+	column date_commande_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_commande_key
+
+	column magasin_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: magasin_key
+
+	column produit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: produit_key
+
+	column scenario_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column fournisseur_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: fournisseur_key
+
+	column quantite
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantite
+
+	column jours_retard
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: jours_retard
+
+	column est_a_temps
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: est_a_temps
+
+	partition Commande = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="fait_commande"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"date_commande_key", "magasin_key", "produit_key", "scenario_key", "fournisseur_key", "quantite", "jours_retard", "est_a_temps"})
+				in
+				    Colonnes

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "9ad2c89b36d96e372456",
+  "position": {
+    "x": 646,
+    "y": 134,
+    "z": 4,
+    "width": 614,
+    "height": 270,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modele"
+                    }
+                  },
+                  "Property": "modele"
+                }
+              },
+              "queryRef": "Modele.modele",
+              "nativeQueryRef": "modele",
+              "displayName": "Modèle"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Biais de prévision"
+                }
+              },
+              "queryRef": "Mesures.Biais de prévision",
+              "nativeQueryRef": "Biais de prévision"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Biais par modèle'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

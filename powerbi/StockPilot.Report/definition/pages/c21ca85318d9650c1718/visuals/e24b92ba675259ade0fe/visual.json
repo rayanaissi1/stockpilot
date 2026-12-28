@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "e24b92ba675259ade0fe",
+  "position": {
+    "x": 20,
+    "y": 416,
+    "z": 5,
+    "width": 1240,
+    "height": 290,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "debut_semaine"
+                }
+              },
+              "queryRef": "Date.debut_semaine",
+              "nativeQueryRef": "debut_semaine",
+              "displayName": "Semaine"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modele"
+                    }
+                  },
+                  "Property": "modele"
+                }
+              },
+              "queryRef": "Modele.modele",
+              "nativeQueryRef": "modele",
+              "displayName": "Modèle"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "WAPE"
+                }
+              },
+              "queryRef": "Mesures.WAPE",
+              "nativeQueryRef": "WAPE"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'WAPE par semaine et par modèle'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

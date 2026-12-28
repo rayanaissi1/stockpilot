@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "8528787cd98499ff3fe6",
+  "position": {
+    "x": 20.0,
+    "y": 122,
+    "z": 3,
+    "width": 301.0,
+    "height": 118,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "CA perdu référence"
+                }
+              },
+              "queryRef": "Mesures.CA perdu référence",
+              "nativeQueryRef": "CA perdu référence"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

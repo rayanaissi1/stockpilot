@@ -1,0 +1,83 @@
+table Stock
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column magasin_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: magasin_key
+
+	column produit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: produit_key
+
+	column scenario_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column fournisseur_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: fournisseur_key
+
+	column demande
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: demande
+
+	column servi
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: servi
+
+	column perdu
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: perdu
+
+	column cloture
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: cloture
+
+	column ca_servi
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: ca_servi
+
+	column ca_perdu
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: ca_perdu
+
+	column valeur_stock
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: valeur_stock
+
+	partition Stock = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="fait_stock"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"date_key", "magasin_key", "produit_key", "scenario_key", "fournisseur_key", "demande", "servi", "perdu", "cloture", "ca_servi", "ca_perdu", "valeur_stock"})
+				in
+				    Colonnes

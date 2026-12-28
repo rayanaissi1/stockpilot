@@ -1,0 +1,22 @@
+table Scenario
+
+	column scenario_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario
+
+	partition Scenario = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="dim_scenario"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"scenario_key", "scenario"})
+				in
+				    Colonnes

@@ -1,0 +1,71 @@
+relationship Stock_produit_key_Produit
+	fromColumn: Stock.produit_key
+	toColumn: Produit.produit_key
+
+relationship Stock_magasin_key_Magasin
+	fromColumn: Stock.magasin_key
+	toColumn: Magasin.magasin_key
+
+relationship Stock_fournisseur_key_Fournisseur
+	fromColumn: Stock.fournisseur_key
+	toColumn: Fournisseur.fournisseur_key
+
+relationship Stock_scenario_key_Scenario
+	fromColumn: Stock.scenario_key
+	toColumn: Scenario.scenario_key
+
+relationship Commande_produit_key_Produit
+	fromColumn: Commande.produit_key
+	toColumn: Produit.produit_key
+
+relationship Commande_magasin_key_Magasin
+	fromColumn: Commande.magasin_key
+	toColumn: Magasin.magasin_key
+
+relationship Commande_fournisseur_key_Fournisseur
+	fromColumn: Commande.fournisseur_key
+	toColumn: Fournisseur.fournisseur_key
+
+relationship Commande_scenario_key_Scenario
+	fromColumn: Commande.scenario_key
+	toColumn: Scenario.scenario_key
+
+relationship Recommandation_produit_key_Produit
+	fromColumn: Recommandation.produit_key
+	toColumn: Produit.produit_key
+
+relationship Recommandation_magasin_key_Magasin
+	fromColumn: Recommandation.magasin_key
+	toColumn: Magasin.magasin_key
+
+relationship Recommandation_fournisseur_key_Fournisseur
+	fromColumn: Recommandation.fournisseur_key
+	toColumn: Fournisseur.fournisseur_key
+
+relationship Precision_produit_key_Produit
+	fromColumn: Precision.produit_key
+	toColumn: Produit.produit_key
+
+relationship Precision_magasin_key_Magasin
+	fromColumn: Precision.magasin_key
+	toColumn: Magasin.magasin_key
+
+relationship Precision_modele_key_Modele
+	fromColumn: Precision.modele_key
+	toColumn: Modele.modele_key
+
+relationship Stock_date_key_Date
+	fromColumn: Stock.date_key
+	toColumn: Date.date_key
+
+relationship Commande_date_commande_key_Date
+	fromColumn: Commande.date_commande_key
+	toColumn: Date.date_key
+
+relationship Recommandation_date_commande_key_Date
+	fromColumn: Recommandation.date_commande_key
+	toColumn: Date.date_key
+
+relationship Precision_date_semaine_Date
+	fromColumn: Precision.date_semaine
+	toColumn: Date.date_jour

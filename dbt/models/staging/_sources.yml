@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: m5_calendrier
+      - name: m5_article
+      - name: m5_ventes
+      - name: m5_prix
+      - name: param_appro
+      - name: fournisseur
+      - name: prevision
+      - name: sim_stock
+      - name: sim_commande
+      - name: recommandation
+      - name: sim_courbe

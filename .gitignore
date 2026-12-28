@@ -1,0 +1,8 @@
+data/
+__pycache__/
+.pytest_cache/
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
+dbt/.user.yml
+powerbi/**/.pbi/

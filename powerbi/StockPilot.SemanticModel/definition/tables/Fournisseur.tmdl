@@ -1,0 +1,22 @@
+table Fournisseur
+
+	column fournisseur_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: fournisseur_key
+
+	column fournisseur
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fournisseur
+
+	partition Fournisseur = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="dim_fournisseur"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"fournisseur_key", "fournisseur"})
+				in
+				    Colonnes

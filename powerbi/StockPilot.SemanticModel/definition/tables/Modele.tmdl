@@ -1,0 +1,22 @@
+table Modele
+
+	column modele_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: modele_key
+
+	column modele
+		dataType: string
+		summarizeBy: none
+		sourceColumn: modele
+
+	partition Modele = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="dim_modele"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"modele_key", "modele"})
+				in
+				    Colonnes

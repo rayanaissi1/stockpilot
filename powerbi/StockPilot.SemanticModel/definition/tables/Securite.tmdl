@@ -1,0 +1,24 @@
+table Securite
+	isHidden
+
+	column email
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: email
+
+	column magasin_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: magasin_code
+
+	partition Securite = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Serveur, Base),
+				    Lignes = Source{[Schema="mart", Item="securite_utilisateur"]}[Data],
+				    Colonnes = Table.SelectColumns(Lignes, {"email", "magasin_code"})
+				in
+				    Colonnes

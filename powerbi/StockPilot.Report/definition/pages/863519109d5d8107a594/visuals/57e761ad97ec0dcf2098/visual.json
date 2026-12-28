@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "57e761ad97ec0dcf2098",
+  "position": {
+    "x": 20,
+    "y": 242,
+    "z": 7,
+    "width": 614,
+    "height": 460,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Magasin"
+                    }
+                  },
+                  "Property": "magasin_code"
+                }
+              },
+              "queryRef": "Magasin.magasin_code",
+              "nativeQueryRef": "magasin_code",
+              "displayName": "Magasin"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "CA perdu proposée"
+                }
+              },
+              "queryRef": "Mesures.CA perdu proposée",
+              "nativeQueryRef": "CA perdu proposée"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "CA perdu référence"
+                }
+              },
+              "queryRef": "Mesures.CA perdu référence",
+              "nativeQueryRef": "CA perdu référence"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CA perdu par magasin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
